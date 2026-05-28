@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respuestas: Manual de Convivencia - Aerocivil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #003d82;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #5a6a85;
+            --accent-success: #28a745;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background-color: var(--accent-success);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+        }
+
+        /* Rejilla de tarjetas */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        /* Estilo de cada Tarjeta de Concepto */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 86, 179, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .icon-wrapper {
+            background-color: rgba(0, 86, 179, 0.08);
+            color: var(--primary);
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Variación visual para conceptos críticos (Acoso / Discriminación) */
+        .card.alert-type {
+            border-top-color: #dc3545;
+        }
+        .card.alert-type .icon-wrapper {
+            background-color: rgba(220, 53, 69, 0.08);
+            color: #dc3545;
+        }
+
+        /* Ajustes responsivos */
+        @media (max-width: 600px) {
+            body { padding: 20px 10px; }
+            h1 { font-size: 1.7rem; }
+            .results-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Guía de Respuestas Correctas</h1>
+        <h2>Manual de Convivencia e Integridad • Aerocivil (TI)</h2>
+        <div class="badge-container">
+            <div class="badge">
+                <i data-lucide="check-circle-2" style="width:16px; height:16px;"></i>
+                Glosa Oficial de Referencia
+            </div>
+        </div>
+    </header>
+
+    <div class="results-grid" id="respuestasContainer">
+        </div>
+</div>
+
+<script>
+    // Banco de datos oficial extraído de tu juego original
+    const data = [
+        { id: 1, concept: "Acoso Laboral", icon: "alert-triangle", isAlert: true, desc: "Toda conducta persistente y demostrable, ejercida sobre un empleado, encaminada a infundir miedo, intimidación, terror y angustia, causar perjuicio laboral, generar desmotivación, o inducir la renuncia." },
+        { id: 2, concept: "Asertividad", icon: "message-square", isAlert: false, desc: "Habilidad para expresar ideas, sentimientos y necesidades de manera clara, directa y respetuosa." },
+        { id: 3, concept: "Código de Integridad", icon: "book-open", isAlert: false, desc: "Guía ética establecida por la Ley 2016 de 2020 que rige el comportamiento de los servidores públicos, promoviendo la integridad, la ética y la transparencia." },
+        { id: 4, concept: "Compromiso", icon: "heart", isAlert: false, desc: "Ser consciente de la importancia del rol como servidor público y estar en disposición permanente para comprender y resolver las necesidades de las personas, buscando mejorar el bienestar." },
+        { id: 5, concept: "Convivencia Laboral", icon: "users", isAlert: false, desc: "Conjunto de condiciones que permiten relaciones respetuosas, armónicas y saludables en el entorno laboral." },
+        { id: 6, concept: "Diligencia", icon: "zap", isAlert: false, desc: "Cumplir los deberes, funciones y responsabilidades asignadas de la mejor manera posible, con atención, prontitud y eficiencia, para optimizar los recursos del Estado." },
+        { id: 7, concept: "Discriminación laboral", icon: "user-x", isAlert: true, desc: "Modalidad de acoso laboral consistente en todo trato diferenciado por razones de raza, género, origen familiar o nacional, credo religioso, preferencia política o situación social." },
+        { id: 8, concept: "Honestidad", icon: "shield-check", isAlert: false, desc: "Actuar siempre con fundamento en la verdad, cumpliendo los deberes con transparencia y rectitud, y siempre favoreciendo el interés general." },
+        { id: 9, concept: "Justicia", icon: "scale", isAlert: false, desc: "Actuar con imparcialidad garantizando los derechos de las personas, con equidad, igualdad y sin discriminación." },
+        { id: 10, concept: "MIPG", icon: "briefcase", isAlert: false, desc: "Marco de referencia para dirigir, planear, ejecutar, hacer seguimiento, evaluar y controlar la gestión pública, con el fin de generar resultados con integridad y calidad." },
+        { id: 11, concept: "Respeto", icon: "smile", isAlert: false, desc: "Reconocer, valorar y tratar de manera digna a todas las personas, con sus virtudes y defectos, sin importar su labor, procedencia o títulos." }
+    ];
+
+    function cargarRespuestas() {
+        const container = document.getElementById('respuestasContainer');
+        container.innerHTML = '';
+
+        data.forEach(item => {
+            const card = document.createElement('div');
+            // Si el concepto es una alerta (Acoso o Discriminación), aplicamos un estilo diferenciado en rojo
+            card.className = `card ${item.isAlert ? 'alert-type' : ''}`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <i data-lucide="${item.icon}"></i>
+                    </div>
+                    <h3>${item.concept}</h3>
+                </div>
+                <p>${item.desc}</p>
+            `;
+            container.appendChild(card);
+        });
+
+        // Inicializar los iconos de Lucide automáticamente
+        lucide.createIcons();
+    }
+
+    // Renderizar al cargar la página
+    window.onload = cargarRespuestas;
+</script>
+
+</body>
+</html>
